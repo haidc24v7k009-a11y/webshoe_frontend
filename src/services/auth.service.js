@@ -7,5 +7,6 @@ class AuthService {
     async login(data) {
         return (await this.api.post("/", data)).data;
     }
+
 }
 export default new AuthService();

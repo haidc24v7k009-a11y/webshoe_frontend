@@ -11,6 +11,9 @@ const routes = [
         path: "/login",
         name: "login",
         component: () => import("@/views/LoginForm.vue"),
+        meta: {
+            hideSidebar: true
+        }
     },
     {
         path: "/admin",
@@ -24,8 +27,8 @@ const routes = [
     },
 
     {
-        path: "/importRe",
-        name: "importRe",
+        path: "/import-receipt",
+        name: "import-receipt",
         component: () => import("@/views/ImportReceipt.vue"),
     },
 ];
