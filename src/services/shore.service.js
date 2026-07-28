@@ -1,6 +1,6 @@
 import createApiClient from "./api.service";
 class ShoreService {
-    constructor(baseUrl = "/api/shores") {
+    constructor(baseUrl = "/api/shoes") {
         this.api = createApiClient(baseUrl);
     }
     async getAll() {
@@ -20,6 +20,11 @@ class ShoreService {
     }
     async delete(id) {
         return (await this.api.delete(`/${id}`)).data;
+    }
+    async getProductDetail(id) {
+
+        return (await this.api.get(`/${id}`)).data;
+
     }
 }
 export default new ShoreService();

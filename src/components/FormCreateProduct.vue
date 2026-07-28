@@ -137,6 +137,7 @@ export default {
             try {
                 let response = await AdminService.initInportReceipt()
                 console.log(response)
+                console.log(response.categories)
                 this.brands = response.brands
                 this.categories = response.categories
 
