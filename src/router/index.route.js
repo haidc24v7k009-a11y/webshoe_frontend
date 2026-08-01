@@ -5,6 +5,19 @@ import ClientLayout from "@/layouts/ClientLayout.vue";
 
 const routes = [
     {
+        path: "/403",
+        component: () => import("@/views/Forbidden.vue"),
+    },
+    {
+        path: "/login",
+        name: "login",
+        component: () => import("@/views/LoginForm.vue"),
+    }, {
+        path: "/register",
+        name: "register",
+        component: () => import("@/views/Register.vue"),
+    },
+    {
         path: "/",
         component: ClientLayout,
         children: [
@@ -23,16 +36,19 @@ const routes = [
 
 
             },
+            {
+                path: "/user/profile",
+                name: "user-info",
+                component: () => import("@/views/Profile.vue"),
 
-            {
-                path: "/login",
-                name: "login",
-                component: () => import("@/views/LoginForm.vue"),
             },
-            {
-                path: "/403",
-                component: () => import("@/views/Forbidden.vue"),
-            }
+
+            // {
+            //     path: "/login",
+            //     name: "login",
+            //     component: () => import("@/views/LoginForm.vue"),
+            // },
+
 
         ]
     }, {
@@ -60,16 +76,10 @@ const routes = [
                     employeeOnly: true
                 }
             },
-            // {
-            //     path: "/product/:id",
-            //     name: "product-detail",
-            //     component: () => import("@/views/ProductDetail.vue"),
-
-            // },
-
-
         ]
     },
+
+
 
     // {
     //     path: "/login",

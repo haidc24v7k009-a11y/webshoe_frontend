@@ -76,7 +76,10 @@
                 </button>
 
                 <!-- Avatar -->
-                <img src="https://i.pravatar.cc/150?img=12" class="user-avatar" alt="user">
+                <router-link class="" to="/user/profile">
+
+                    <img src="https://i.pravatar.cc/150?img=12" class="user-avatar" alt="user">
+                </router-link>
 
             </div>
 

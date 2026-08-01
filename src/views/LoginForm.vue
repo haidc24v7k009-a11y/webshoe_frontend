@@ -11,14 +11,14 @@
                     <h2 class="text-center mb-5">Đăng nhập</h2>
                     <Form @submit="login" :validation-schema="contactFormSchema" class="flex-grow-1">
                         <div class="form-group my-4">
-                            <label for="username" class="form-label fw-bolder">Username</label>
+                            <label for="username" class="form-label fw-bolder">Tên tài khoản</label>
                             <Field name="username" type="text"
                                 class="form-control border-0 border-bottom rounded-0 shadow-none"
                                 v-model="account.username" />
                             <ErrorMessage name="username" class="text-danger" />
                         </div>
                         <div class="form-group my-4">
-                            <label for="password" class="form-label fw-bolder">Password</label>
+                            <label for="password" class="form-label fw-bolder">Mật khẩu</label>
                             <Field name="password" type="password"
                                 class="form-control border-0 border-bottom rounded-0 shadow-none"
                                 v-model="account.password" />
@@ -27,17 +27,19 @@
 
                         <div class="form-group d-grid">
                             <button type="submit" class="btn btn-dark btn-lg rouned-0 p-3 ">
-                                <span class="fw-bolder">Login</span>
+                                <span class="fw-bolder">Đăng nhập</span>
                             </button>
-                            <span class="text-end"> <a href="">forgort password?</a></span>
+                            <span class="text-end"> <a href="">quên mật khẩu?</a></span>
                             <!-- <button type="button" class="ml-2 btn btn-danger m-1" @click="Cancel">
                                 Thoát
                             </button> -->
                         </div>
                     </Form>
                     <div class="text-center mt-auto">
-                        Don't have account?
-                        <a href="">Signup</a>
+                        Bạn chưa có tài khoản?
+                        <router-link class="" to="/register">
+                            <a href="">Đăng ký</a>
+                        </router-link>
                     </div>
                 </div>
             </div>
