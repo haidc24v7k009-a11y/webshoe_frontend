@@ -42,11 +42,17 @@ const routes = [
                 component: () => import("@/views/Profile.vue"),
 
             },
+            {
+                path: "/user/cart",
+                name: "user-cart",
+                component: () => import("@/views/Cart.vue"),
+            },
+
 
             // {
-            //     path: "/login",
-            //     name: "login",
-            //     component: () => import("@/views/LoginForm.vue"),
+            //     path: "/shipping-address",
+            //     name: "shipping-address",
+            //     component: () => import("@/views/ShippingAddress.vue"),
             // },
 
 

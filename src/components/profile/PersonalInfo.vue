@@ -14,7 +14,7 @@
             <div class="row">
 
                 <div class="col-md-6 mb-3">
-                    <label class="form-label">Name</label>
+                    <label class="form-label">Họ và tên</label>
                     <input type="text" class="form-control" v-model="user.fullName">
                 </div>
 
@@ -24,17 +24,17 @@
                 </div>
 
                 <div class="col-md-6 mb-3">
-                    <label class="form-label">Phone</label>
+                    <label class="form-label">Số điện thoại</label>
                     <input type="text" class="form-control" v-model="user.phoneNumber">
                 </div>
 
                 <div class="col-md-6 mb-3">
-                    <label class="form-label">Birthday</label>
+                    <label class="form-label">Ngày sinh</label>
                     <input type="date" class="form-control" v-model="user.birthday">
                 </div>
 
                 <div class="col-12 mb-4">
-                    <label class="form-label">Address</label>
+                    <label class="form-label">Địa chỉ</label>
                     <input type="text" class="form-control" v-model="user.address">
                 </div>
 

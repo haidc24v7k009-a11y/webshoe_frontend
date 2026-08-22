@@ -51,12 +51,14 @@
                 </button>
 
                 <!-- Cart -->
-                <button class="btn btn-light rounded-circle position-relative me-4 icon-btn">
+                <router-link to="/user/cart">
 
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
-                        class="bi bi-cart3" viewBox="0 0 16 16">
+                    <button class="btn btn-light rounded-circle position-relative me-4 icon-btn">
 
-                        <path d="M0 1.5A.5.5 0 0 1 .5
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                            class="bi bi-cart3" viewBox="0 0 16 16">
+
+                            <path d="M0 1.5A.5.5 0 0 1 .5
                     1H2a.5.5 0 0 1
                     .485.379L2.89
                     3H14.5a.5.5 0 0 1
@@ -67,18 +69,20 @@
                     3.607 1.61 2H.5a.5.5
                     0 0 1-.5-.5" />
 
-                    </svg>
+                        </svg>
 
-                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                        3
-                    </span>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            3
+                        </span>
 
-                </button>
+                    </button>
+                </router-link>
 
                 <!-- Avatar -->
-                <router-link class="" to="/user/profile">
+                <router-link to="/user/profile">
 
-                    <img src="https://i.pravatar.cc/150?img=12" class="user-avatar" alt="user">
+                    <img :src="user.avatar || defaultAvatar" class="user-avatar" alt="User Avatar">
+
                 </router-link>
 
             </div>
@@ -86,6 +90,55 @@
         </div>
     </nav>
 </template>
+<script>
+import UserService from "@/services/auth.service";
+
+export default {
+
+    data() {
+
+        return {
+
+            user: {},
+
+            defaultAvatar: "/image/avatars/default-avatar.jpg"
+
+        };
+
+    },
+
+    methods: {
+
+        async loadUser() {
+
+            try {
+
+                const res = await UserService.userInfo();
+
+                if (res.errCode === 0) {
+
+                    this.user = res.data;
+
+                }
+
+            } catch (error) {
+
+                console.log(error);
+
+            }
+
+        }
+
+    },
+
+    mounted() {
+
+        this.loadUser();
+
+    }
+
+};
+</script>
 <style>
 /* Header */
 

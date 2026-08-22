@@ -98,4 +98,47 @@ export default {
     margin-bottom: 10px;
 
 }
+
+
+.thumb {
+
+    width: 80px;
+
+    height: 80px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.thumb img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.thumb:hover {
+
+    border-color: #111;
+
+}
+
+.thumb.active {
+
+    border: 2px solid #111;
+
+}
 </style>

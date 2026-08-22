@@ -2,7 +2,7 @@
     <div class="container py-5">
 
         <h1 class="text-center fw-bold mb-5">
-            My Account
+            Tài Khoản Của Tôi
         </h1>
 
         <div class="card shadow-sm border-0">
@@ -11,13 +11,15 @@
 
                 <div class="col-lg-3 border-end">
 
-                    <ProfileSidebar :user="user" @reload-user="loadProfile" />
+                    <ProfileSidebar :user="user" :current-tab="currentTab" @reload-user="loadProfile"
+                        @change-tab="changeTab" />
 
                 </div>
 
                 <div class="col-lg-9">
 
-                    <PersonalInfo :user="user" @reload-user="loadProfile" />
+                    <PersonalInfo :user="user" @reload-user="loadProfile" v-if="currentTab === 'profile'" />
+                    <ShippingAddress v-if="currentTab === 'address'" />
 
                 </div>
 
@@ -35,7 +37,7 @@
 import ProfileSidebar from "@/components/profile/ProfileSidebar.vue";
 import PersonalInfo from "@/components/profile/PersonalInfo.vue";
 import OrderTable from "@/components/profile/OrderTable.vue";
-
+import ShippingAddress from "@/components/profile/ShippingAddress.vue";
 import UserService from "@/services/auth.service";
 
 export default {
@@ -43,11 +45,13 @@ export default {
     components: {
         ProfileSidebar,
         PersonalInfo,
-        OrderTable
+        OrderTable,
+        ShippingAddress
     },
 
     data() {
         return {
+            currentTab: "profile",
             user: {
                 id: "",
                 fullName: "",
@@ -76,7 +80,13 @@ export default {
 
                 console.log(e);
             }
+        },
+        changeTab(tab) {
+            console.log("Changing tab to:", tab);
+            this.currentTab = tab;
+
         }
+
     },
     mounted() {
         this.loadProfile();

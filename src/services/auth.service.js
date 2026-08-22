@@ -27,5 +27,58 @@ class AuthService {
         );
 
     }
+    // Shipping Address
+
+    getShippingAddresses() {
+        return this.api.get("/shipping-address");
+    }
+
+    createShippingAddress(data) {
+        return this.api.post("/shipping-address", data);
+    }
+
+    updateShippingAddress(id, data) {
+        return this.api.put(`/shipping-address/${id}`, data);
+    }
+
+    deleteShippingAddress(id) {
+        return this.api.delete(`/shipping-address/${id}`);
+    }
+
+    setDefaultShippingAddress(id) {
+        return this.api.put(`/shipping-address/${id}/default`);
+    }
+
+    // Location
+
+    getProvinces() {
+        return this.api.get("/location/provinces");
+    }
+
+    getDistricts(province_id) {
+        return this.api.post("/location/districts", {
+            province_id
+        });
+    }
+
+    getWards(district_id) {
+        return this.api.post("/location/wards", {
+            district_id
+        });
+    }
+
+    //------------CART------------//
+
+    async getCart() {
+        return await this.api.get("/cart");
+    }
+
+    async updateCart(id, data) {
+        return await this.api.put(`/cart/${id}`, data);
+    }
+
+    async deleteCart(id) {
+        return await this.api.delete(`/cart/${id}`);
+    }
 }
 export default new AuthService();

@@ -22,22 +22,31 @@
         </p>
 
         <button class="btn btn-outline-dark mt-3" @click="uploadAvatar" :disabled="!selectedFile">
-            Upload Avatar
+            Lưu ảnh đại diện
         </button>
 
     </div>
 
     <div class="list-group list-group-flush">
 
-        <button class="list-group-item list-group-item-action active">
-            Profile
+        <button class="list-group-item list-group-item-action" @click="$emit('change-tab', 'profile')"
+            :class="{ active: currentTab === 'profile' }">
+
+            Hồ sơ cá nhân
+
+        </button>
+        <button class="list-group-item list-group-item-action" @click="$emit('change-tab', 'address')"
+            :class="{ active: currentTab === 'address' }">
+
+            Địa chỉ giao hàng
+
         </button>
 
         <button class="list-group-item list-group-item-action">
-            Orders
+            Đơn hàng
         </button>
 
-        <button class="list-group-item list-group-item-action">
+        <!-- <button class="list-group-item list-group-item-action">
             Wishlist
         </button>
 
@@ -47,10 +56,10 @@
 
         <button class="list-group-item list-group-item-action">
             Security
-        </button>
+        </button> -->
 
         <button class="list-group-item list-group-item-action text-danger">
-            Logout
+            Đăng xuất
         </button>
 
     </div>
@@ -67,7 +76,8 @@ export default {
         user: {
             type: Object,
             required: true
-        }
+        },
+        currentTab: String
 
     },
 
@@ -194,5 +204,25 @@ export default {
 
 .camera:hover {
     background: #444;
+}
+
+.list-group-item.active {
+
+    background: #111;
+
+    border-color: #111;
+
+}
+
+.list-group-item {
+
+    transition: .2s;
+
+}
+
+.list-group-item:hover {
+
+    padding-left: 24px;
+
 }
 </style>

@@ -26,5 +26,10 @@ class ShoreService {
         return (await this.api.get(`/${id}`)).data;
 
     }
+    async addToCart(data) {
+
+        return await this.api.post("/cart", data);
+
+    }
 }
 export default new ShoreService();
