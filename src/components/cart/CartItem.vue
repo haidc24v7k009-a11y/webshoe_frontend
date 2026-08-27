@@ -152,12 +152,16 @@ export default {
             });
 
             if (!result.isConfirmed) {
+
                 return;
             }
 
             const res = await UserService.deleteCart(this.item.id);
 
             if (res.data.errCode === 0) {
+                window.dispatchEvent(
+                    new Event("cart-updated")
+                );
                 Swal.fire({
                     icon: "success",
 

@@ -49,6 +49,17 @@ class AuthService {
         return this.api.put(`/shipping-address/${id}/default`);
     }
 
+    async calculateShippingFee(shipping_address_id) {
+
+        return await this.api.post(
+            "/shipping/fee",
+            {
+                shipping_address_id
+            }
+        );
+
+    }
+
     // Location
 
     getProvinces() {
@@ -79,6 +90,9 @@ class AuthService {
 
     async deleteCart(id) {
         return await this.api.delete(`/cart/${id}`);
+    }
+    async getPaymentMethods() {
+        return await this.api.get("/payment-methods");
     }
 }
 export default new AuthService();

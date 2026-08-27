@@ -55,24 +55,11 @@
 
                     <button class="btn btn-light rounded-circle position-relative me-4 icon-btn">
 
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
-                            class="bi bi-cart3" viewBox="0 0 16 16">
+                        <i class="bi bi-basket2"></i>
 
-                            <path d="M0 1.5A.5.5 0 0 1 .5
-                    1H2a.5.5 0 0 1
-                    .485.379L2.89
-                    3H14.5a.5.5 0 0 1
-                    .491.592l-1.5
-                    8A.5.5 0 0 1
-                    13 12H4a.5.5 0 0
-                    1-.491-.408L2.01
-                    3.607 1.61 2H.5a.5.5
-                    0 0 1-.5-.5" />
-
-                        </svg>
-
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                            3
+                        <span v-if="cartCount > 0"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ cartCount }}
                         </span>
 
                     </button>
@@ -100,7 +87,7 @@ export default {
         return {
 
             user: {},
-
+            cartCount: 0,
             defaultAvatar: "/image/avatars/default-avatar.jpg"
 
         };
@@ -108,7 +95,23 @@ export default {
     },
 
     methods: {
+        async loadCartCount() {
+            try {
+                const res = await UserService.getCart();
 
+                if (res.data.errCode === 0) {
+                    const cartItems = res.data.data || [];
+
+                    this.cartCount = cartItems.reduce(
+                        (total, item) => total + Number(item.quantity),
+                        0
+                    );
+                }
+            } catch (error) {
+                console.log("LOAD CART COUNT ERROR:", error);
+                this.cartCount = 0;
+            }
+        },
         async loadUser() {
 
             try {
@@ -134,8 +137,18 @@ export default {
     mounted() {
 
         this.loadUser();
-
-    }
+        this.loadCartCount();
+        window.addEventListener(
+            "cart-updated",
+            this.loadCartCount
+        );
+    },
+    beforeUnmount() {
+        window.removeEventListener(
+            "cart-updated",
+            this.loadCartCount
+        );
+    },
 
 };
 </script>
@@ -170,6 +183,10 @@ export default {
 
 .icon-btn:hover {
     background: #111 !important;
+    color: white;
+}
+
+i.bi:hover {
     color: white;
 }
 

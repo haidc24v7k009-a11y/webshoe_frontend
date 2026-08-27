@@ -29,11 +29,16 @@
                 <SizeSelector :sizes="availableSizes" v-model="selectedSize" />
 
                 <div class="mt-4">
-                    <h6 class="fw-bold mb-3">Số lượng</h6>
+
+                    <h6 class="fw-bold mb-3">
+                        Số lượng
+                    </h6>
 
                     <div class="d-flex align-items-center">
+
                         <div class="quantity-selector me-3">
-                            <button @click="decreaseQuantity" :disabled="quantity <= 1">
+
+                            <button @click="decreaseQuantity" :disabled="productOutOfStock || quantity <= 1">
                                 -
                             </button>
 
@@ -41,18 +46,23 @@
                                 {{ quantity }}
                             </span>
 
-                            <button @click="increaseQuantity" :disabled="quantity >= currentStock">
+                            <button @click="increaseQuantity" :disabled="productOutOfStock || quantity >= currentStock">
                                 +
                             </button>
+
                         </div>
 
-                        <span class="text-secondary" v-if="selectedVariant">
+                        <span v-if="!productOutOfStock && selectedVariant" class="text-secondary">
                             Kho:
                             <strong>{{ currentStock }}</strong>
                         </span>
 
-                        <span class="text-danger" v-else> Chọn màu sắc và kích thước </span>
+                        <span v-if="productOutOfStock" class="text-danger fw-semibold">
+                            Hết hàng
+                        </span>
+
                     </div>
+
                 </div>
 
                 <button class="btn btn-dark w-100 mt-4" @click="addToCart"
@@ -192,6 +202,9 @@ export default {
                 });
 
                 if (res.status === 200) {
+                    window.dispatchEvent(
+                        new Event("cart-updated")
+                    );
                     Swal.fire({
                         toast: true,
                         position: "top-end",
@@ -250,119 +263,194 @@ export default {
         this.loadData();
     },
     computed: {
+
         availableSizes() {
-            return this.sizes.map((size) => {
-                // Chưa chọn màu => tất cả size đều chọn được
-                if (!this.selectedColor) {
+
+            return this.sizes.map(size => {
+
+                // Toàn bộ sản phẩm hết hàng
+                if (this.productOutOfStock) {
+
                     return {
                         ...size,
-                        disabled: false,
+                        disabled: true
                     };
+
                 }
 
-                const exist = this.variants.some(
-                    (v) =>
+                // Chưa chọn màu
+                if (!this.selectedColor) {
+
+                    const hasStock = this.variants.some(
+                        v =>
+                            Number(v.size_id) === Number(size.id) &&
+                            Number(v.stock) > 0
+                    );
+
+                    return {
+                        ...size,
+                        disabled: !hasStock
+                    };
+
+                }
+
+                // Đã chọn màu
+                const hasStock = this.variants.some(
+                    v =>
                         Number(v.color_id) === Number(this.selectedColor) &&
                         Number(v.size_id) === Number(size.id) &&
-                        Number(v.stock) > 0,
+                        Number(v.stock) > 0
                 );
 
                 return {
                     ...size,
-                    disabled: !exist,
+                    disabled: !hasStock
                 };
+
             });
+
         },
 
         availableColors() {
-            return this.colors.map((color) => {
-                // Chưa chọn size => tất cả màu đều chọn được
-                if (!this.selectedSize) {
+
+            return this.colors.map(color => {
+
+                // Toàn bộ sản phẩm hết hàng
+                if (this.productOutOfStock) {
+
                     return {
                         ...color,
-                        disabled: false,
+                        disabled: true
                     };
+
                 }
 
-                const exist = this.variants.some(
-                    (v) =>
+                // Chưa chọn size
+                if (!this.selectedSize) {
+
+                    const hasStock = this.variants.some(
+                        v =>
+                            Number(v.color_id) === Number(color.id) &&
+                            Number(v.stock) > 0
+                    );
+
+                    return {
+                        ...color,
+                        disabled: !hasStock
+                    };
+
+                }
+
+                // Đã chọn size
+                const hasStock = this.variants.some(
+                    v =>
                         Number(v.color_id) === Number(color.id) &&
                         Number(v.size_id) === Number(this.selectedSize) &&
-                        Number(v.stock) > 0,
+                        Number(v.stock) > 0
                 );
 
                 return {
                     ...color,
-                    disabled: !exist,
+                    disabled: !hasStock
                 };
+
             });
+
         },
 
         selectedVariant() {
+
             if (!this.selectedColor || !this.selectedSize) {
                 return null;
             }
 
             return this.variants.find(
-                (v) =>
+                v =>
                     Number(v.color_id) === Number(this.selectedColor) &&
-                    Number(v.size_id) === Number(this.selectedSize),
+                    Number(v.size_id) === Number(this.selectedSize)
             );
+
         },
 
         currentStock() {
-            return this.selectedVariant ? this.selectedVariant.stock : 0;
+
+            if (!this.selectedVariant) {
+                return 0;
+            }
+
+            return Number(this.selectedVariant.stock);
+
+        },
+
+        productOutOfStock() {
+
+            if (!this.variants || this.variants.length === 0) {
+                return true;
+            }
+
+            return this.variants.every(
+                variant => Number(variant.stock) <= 0
+            );
+
         },
 
         zoomStyle() {
 
             if (!this.isZooming) {
-
                 return {};
-
             }
 
             return {
-
                 backgroundImage: `url(${this.selectedImage})`,
-
                 backgroundPosition: `${this.zoomX}% ${this.zoomY}%`
-
             };
 
-        },
+        }
+
     },
     watch: {
+
         selectedColor(newColor) {
-            if (!newColor || !this.selectedSize) return;
+
+            if (!newColor || !this.selectedSize) {
+                return;
+            }
 
             const exist = this.variants.some(
-                (v) =>
+                v =>
                     Number(v.color_id) === Number(newColor) &&
-                    Number(v.size_id) === Number(this.selectedSize) &&
-                    Number(v.stock) > 0,
+                    Number(v.size_id) === Number(this.selectedSize)
             );
 
             if (!exist) {
                 this.selectedSize = null;
             }
+
+            this.quantity = 1;
+
         },
 
         selectedSize(newSize) {
-            if (!newSize || !this.selectedColor) return;
+
+            if (!newSize || !this.selectedColor) {
+                return;
+            }
 
             const exist = this.variants.some(
-                (v) =>
+                v =>
                     Number(v.color_id) === Number(this.selectedColor) &&
-                    Number(v.size_id) === Number(newSize) &&
-                    Number(v.stock) > 0,
+                    Number(v.size_id) === Number(newSize)
             );
 
             if (!exist) {
                 this.selectedColor = null;
             }
-        },
-    },
+
+            this.quantity = 1;
+
+        }
+
+    }
 };
 </script>
 

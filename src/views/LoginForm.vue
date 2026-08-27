@@ -98,7 +98,6 @@ export default {
 
                 localStorage.setItem("token", token);
 
-                alert("Đăng nhập thành công");
 
                 if (response.type == "user") {
                     this.$router.push({

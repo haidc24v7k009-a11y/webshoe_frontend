@@ -47,7 +47,17 @@ const routes = [
                 name: "user-cart",
                 component: () => import("@/views/Cart.vue"),
             },
+            {
+                path: "/checkout",
+                name: "Checkout",
+                component: () => import("@/views/Checkout.vue"),
+            },
 
+            {
+                path: "/payment-success/:id",
+                name: "PaymentSuccess",
+                component: () => import("@/views/PaymentSuccess.vue"),
+            }
 
             // {
             //     path: "/shipping-address",

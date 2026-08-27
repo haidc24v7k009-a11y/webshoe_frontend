@@ -1,4 +1,5 @@
 import axios from "axios";
+
 const commonConfig = {
     headers: {
         // "Content-Type": "application/json",
@@ -8,6 +9,7 @@ const commonConfig = {
 export default (baseURL) => {
     const api = axios.create({
         baseURL,
+        withCredentials: true,
         ...commonConfig,
     });
 

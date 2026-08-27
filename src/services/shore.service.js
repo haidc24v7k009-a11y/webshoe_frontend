@@ -31,5 +31,8 @@ class ShoreService {
         return await this.api.post("/cart", data);
 
     }
+
+
+
 }
 export default new ShoreService();

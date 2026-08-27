@@ -32,18 +32,22 @@
         <button class="list-group-item list-group-item-action" @click="$emit('change-tab', 'profile')"
             :class="{ active: currentTab === 'profile' }">
 
-            Hồ sơ cá nhân
+            <i class="bi bi-person-fill"></i> Hồ sơ cá nhân
 
         </button>
         <button class="list-group-item list-group-item-action" @click="$emit('change-tab', 'address')"
             :class="{ active: currentTab === 'address' }">
 
-            Địa chỉ giao hàng
+            <i class="bi bi-signpost-2-fill"></i> Địa chỉ giao hàng
 
         </button>
 
-        <button class="list-group-item list-group-item-action">
-            Đơn hàng
+        <button class="list-group-item list-group-item-action" @click="$emit('change-tab', 'orders')" :class="{
+            active:
+                currentTab === 'orders' ||
+                currentTab === 'order-detail'
+        }">
+            <i class="bi bi-box-seam-fill"></i> Đơn hàng
         </button>
 
         <!-- <button class="list-group-item list-group-item-action">
@@ -59,7 +63,7 @@
         </button> -->
 
         <button class="list-group-item list-group-item-action text-danger">
-            Đăng xuất
+            <i class="bi bi-box-arrow-left"></i> Đăng xuất
         </button>
 
     </div>

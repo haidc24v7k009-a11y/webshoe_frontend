@@ -34,7 +34,7 @@
             <h4 class="fw-bold mb-0">${{ total }}</h4>
         </div>
 
-        <button class="btn btn-dark checkout" @click="checkout" :disabled="cart.length === 0">
+        <button class="btn btn-dark checkout" @click="goToCheckout" :disabled="cart.length === 0">
             <i class="fa-solid fa-credit-card me-2"></i>
 
             Thanh toán
@@ -90,6 +90,14 @@ export default {
         checkout() {
             this.$router.push("/checkout");
         },
+
+        goToCheckout() {
+
+
+
+            this.$router.push("/checkout");
+
+        }
     },
 };
 </script>
